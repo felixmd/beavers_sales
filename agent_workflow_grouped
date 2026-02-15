@@ -1,0 +1,35 @@
+// Multi-Agent System
+digraph {
+	nodesep=0.8 rankdir=TB ranksep=1.0 splines=ortho
+	C [label="Customer Request" shape=oval]
+	O [label="Orchestrator Agent" fillcolor=lightblue shape=box style=filled]
+	R [label=Response shape=oval]
+	subgraph cluster_inv {
+		fillcolor=lightyellow label="Inventory Agent" style=filled
+		I_tools [label="check_stock_level
+check_all_inventory
+check_supplier_delivery_date" shape=box]
+	}
+	subgraph cluster_quote {
+		fillcolor=lightgreen label="Quoting Agent" style=filled
+		Q_tools [label="search_quotes
+check_all_inventory
+check_stock_level
+generate_quote" shape=box]
+	}
+	subgraph cluster_sales {
+		fillcolor=lightsalmon label="Sales Agent" style=filled
+		S_tools [label="record_transaction
+check_cash_balance
+get_financial_report" shape=box]
+	}
+	DB [label="SQLite DB" shape=cylinder]
+	C -> O
+	O -> I_tools
+	O -> Q_tools
+	O -> S_tools
+	I_tools -> DB
+	Q_tools -> DB
+	S_tools -> DB
+	O -> R
+}

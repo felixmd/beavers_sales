@@ -1,0 +1,24 @@
+// Multi-Agent System
+digraph {
+	nodesep=0.8 rankdir=TB ranksep=1.0 splines=ortho
+	C [label="Customer
+Request" shape=oval]
+	O [label="Orchestrator
+Agent" fillcolor=lightblue shape=box style=filled]
+	I [label="Inventory
+Agent" fillcolor=lightyellow shape=box style=filled]
+	Q [label="Quoting
+Agent" fillcolor=lightgreen shape=box style=filled]
+	S [label="Sales
+Agent" fillcolor=lightsalmon shape=box style=filled]
+	DB [label="SQLite DB" shape=cylinder]
+	R [label=Response shape=oval]
+	C -> O
+	O -> I
+	O -> Q
+	O -> S
+	I -> DB
+	Q -> DB
+	S -> DB
+	O -> R
+}
